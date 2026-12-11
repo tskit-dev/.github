@@ -152,6 +152,22 @@ The available workflows are:
 | `c-tests.yml` | C unit tests with valgrind (Python+C only) |
 
 
+### Pinning third-party actions
+
+Third-party actions (anything not in `tskit-dev`, including `actions/*`) must be
+pinned to a full commit SHA, with the version in a trailing comment:
+
+```yaml
+uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+```
+
+A tag can be moved to point at different code, but a commit SHA cannot. Shared
+`tskit-dev` workflows and actions are trusted and stay pinned to a tag, as above.
+This is enforced by [zizmor](https://docs.zizmor.sh/), configured by a
+`.github/zizmor.yml` copied from this repository and run as part of the `lint`
+checks.
+
+
 ### Docs
 
 Documentation is built with JupyterBook. Each repo has a `docs/` directory
